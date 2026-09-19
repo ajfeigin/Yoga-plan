@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Days of Yoga — Round 2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--surface:#161920;--surface2:#1e2229;--border:#2a2f3a;--text:#e8eaf0;--muted:#7a8099;--accent:#c8a96e;--accent2:#6e9dc8;
+--str:#4a90d9;--bw:#d45f5f;--flex:#9b7fd4;--flow:#4ab87a;--yin:#d47fa0;--core:#d9964a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.5;min-height:100vh;overflow-x:hidden;}
+.header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.header h1{font-family:'DM Serif Display',serif;font-size:24px;color:var(--accent);line-height:1;}
+.header p{color:var(--muted);font-size:11px;margin-top:2px;}
+.day-counter{display:flex;align-items:baseline;gap:5px;flex-shrink:0;}
+.day-counter .big{font-family:'DM Serif Display',serif;font-size:34px;color:var(--accent);line-height:1;}
+.day-counter .lbl{font-size:11px;color:var(--muted);}
+.progress-wrap{padding:8px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.progress-track{flex:1;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width .4s;}
+.p-info{font-size:12px;color:var(--muted);white-space:nowrap;}
+.jump{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.jump input{width:52px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 6px;font-size:13px;font-family:inherit;}
+.jump button{background:var(--surface);border:1px solid var(--border);color:var(--accent);border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;font-family:inherit;}
+.legend-toggle{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);cursor:pointer;user-select:none;}
+.legend-body{display:none;flex-wrap:wrap;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);}
+.legend-body.open{display:flex;}
+.leg{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.tabs{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:5px 14px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-radius:20px;border:1px solid var(--border);background:none;font-family:inherit;white-space:nowrap;flex-shrink:0;}
+.tab.active{color:var(--accent);border-color:var(--accent);background:rgba(200,169,110,0.08);}
+.day-strip{display:flex;overflow-x:auto;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border);scrollbar-width:none;}
+.day-strip::-webkit-scrollbar{display:none;}
+.day-chip{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer;flex-shrink:0;min-width:48px;}
+.day-chip.active{border-color:var(--accent);background:rgba(200,169,110,0.1);}
+.day-chip.isdone{opacity:.35;}
+.chip-num{font-family:'DM Serif Display',serif;font-size:16px;color:var(--accent);line-height:1;}
+.chip-dot{width:6px;height:6px;border-radius:50%;}
+.chip-lbl{font-size:10px;color:var(--muted);}
+.desktop-sidebar{display:none;}
+.day-detail{padding:18px 16px 48px;}
+.phase-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:4px;}
+.day-title{font-family:'DM Serif Display',serif;font-size:28px;color:var(--text);line-height:1.1;margin-bottom:2px;}
+.day-sub{font-size:13px;color:var(--muted);margin-bottom:10px;}
+.time-pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:500;margin-bottom:16px;border:1px solid rgba(74,184,122,0.3);background:rgba(74,184,122,0.08);color:var(--flow);}
+.sec-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:14px 0 8px;}
+.video-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;text-decoration:none;}
+.video-card:active,.video-card:hover{border-color:var(--accent);}
+.v-info{flex:1;min-width:0;}
+.v-title{font-size:15px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:4px;}
+.v-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.v-channel{font-size:12px;color:var(--muted);}
+.v-dur{font-size:12px;background:var(--surface2);padding:2px 8px;border-radius:8px;color:var(--muted);white-space:nowrap;}
+.v-arrow{font-size:20px;color:var(--accent);flex-shrink:0;}
+.bw-card{background:rgba(212,95,95,0.06);border:1px solid rgba(212,95,95,0.18);border-radius:12px;padding:14px 16px;}
+.bw-title{font-size:11px;color:var(--bw);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+.ex{padding:9px 0;border-bottom:1px solid rgba(212,95,95,0.07);}
+.ex:last-child{border-bottom:none;padding-bottom:0;}
+.ex-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px;}
+.ex-n{font-size:14px;font-weight:500;color:var(--text);}
+.ex-s{font-size:13px;color:var(--accent);white-space:nowrap;}
+.ex-h{font-size:12px;color:var(--muted);line-height:1.4;}
+.tip{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6;}
+.nav-btns{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:20px;}
+.nbtn{padding:13px 8px;font-size:14px;font-weight:500;border-radius:10px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--surface);color:var(--text);text-align:center;white-space:nowrap;}
+.nbtn.primary{background:var(--accent);color:#0d0f14;border-color:var(--accent);font-weight:600;padding-left:16px;padding-right:16px;}
+.nbtn.done-btn{background:rgba(74,184,122,0.1);border-color:var(--flow);color:var(--flow);padding-left:16px;padding-right:16px;}
+.nbtn.ghost{visibility:hidden;}
+/* bonus */
+.bonus{padding:18px 16px 48px;display:none;}
+.bonus.active{display:block;}
+.bonus h2{font-family:'DM Serif Display',serif;font-size:24px;color:var(--text);margin-bottom:4px;}
+.bonus p{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+.b-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.b-row .video-card{flex:1;margin:0;}
+.b-tick{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:14px;flex-shrink:0;}
+.b-tick.on{border-color:var(--flow);color:var(--flow);background:rgba(74,184,122,0.1);}
+@media(min-width:700px){
+  body{font-size:17px;}
+  .header{padding:24px 40px 20px;} .header h1{font-size:38px;} .day-counter .big{font-size:48px;}
+  .progress-wrap,.legend-toggle,.legend-body,.tabs{padding-left:40px;padding-right:40px;}
+  .day-strip{display:none;}
+  .desktop-layout{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 190px);}
+  .desktop-sidebar{display:block;border-right:1px solid var(--border);overflow-y:auto;max-height:calc(100vh - 190px);}
+  .day-detail{overflow-y:auto;max-height:calc(100vh - 190px);padding:28px 40px 60px;}
+  .day-item{display:flex;align-items:center;gap:10px;padding:11px 20px;cursor:pointer;border-bottom:1px solid var(--border);border-left:3px solid transparent;}
+  .day-item:hover{background:var(--surface);} .day-item.active{background:var(--surface);border-left-color:var(--accent);} .day-item.isdone{opacity:.4;}
+  .d-num{font-family:'DM Serif Display',serif;font-size:18px;color:var(--accent);min-width:32px;}
+  .d-meta{flex:1;min-width:0;} .d-type{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .d-sub{font-size:11px;color:var(--muted);} .d-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;} .chk{font-size:13px;color:var(--accent);}
+  .nav-btns{display:flex;gap:10px;} .nbtn{padding:12px 22px;} .nbtn.ghost{display:none;}
+  .ex{display:flex;gap:12px;align-items:baseline;padding:7px 0;} .ex-row{margin-bottom:0;flex:none;gap:10px;} .ex-n{min-width:170px;} .ex-s{min-width:85px;} .ex-h{flex:1;}
+  .bonus{padding:28px 40px 60px;max-width:900px;}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div><h1>100 Days of Yoga · Round 2</h1><p>Upper body · Core · Hamstring &amp; lower back flexibility</p></div>
+  <div class="day-counter"><div class="big" id="curDay">1</div><div class="lbl">of 100</div></div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="pFill" style="width:1%"></div></div>
+  <div class="p-info" id="pInfo">0 done</div>
+  <div class="jump"><input id="jumpIn" type="number" min="1" max="100" placeholder="Day"><button onclick="jump()">Go</button></div>
+</div>
+<div class="legend-toggle" onclick="toggleLegend()"><span>Colour key — tap to show</span><span id="legendArrow">▾</span></div>
+<div class="legend-body" id="legendBody">
+  <div class="leg"><div class="leg-dot" style="background:var(--str)"></div>Strength (repeat)</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--bw)"></div>Light yoga + bodyweight</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--flex)"></div>Hamstrings / lower back</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--flow)"></div>Full body flow</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--yin)"></div>Yin</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--core)"></div>Core &amp; arms</div>
+</div>
+<div class="tabs">
+  <button class="tab active" id="tabProg" onclick="showView('prog')">100-day program</button>
+  <button class="tab" id="tabBonus" onclick="showView('bonus')">Longer sessions (optional)</button>
+</div>
+<div id="viewProg">
+  <div class="day-strip" id="dayStrip"></div>
+  <div class="desktop-layout">
+    <div class="desktop-sidebar" id="desktopSidebar"></div>
+    <div class="day-detail" id="dayDetail"></div>
+  </div>
+</div>
+<div class="bonus" id="viewBonus"></div>
+
+<script>
+var DATA={"days": [{"d": 1, "block": 1, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "Yoga for Upper Body Strength", "ch": "Yoga With Adriene", "mins": 13, "url": "https://www.youtube.com/watch?v=7agiIk9KgyI"}, "bw": null, "total": 13}, {"d": 2, "block": 1, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "15 Min Daily Yoga Flow", "ch": "Charlie Follows", "mins": 15, "url": "https://www.youtube.com/watch?v=YAOTrvu5Lq8"}, "bw": "A", "total": 25}, {"d": 3, "block": 1, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "20 Min Yoga Flow for Lower Body Flexibility (hips & hamstrings)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=8GUjeygyBr0"}, "bw": null, "total": 20}, {"d": 4, "block": 1, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Min Yoga for Full Body Strength (Strength Series Day 1)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ZrZPU00iAJ0"}, "bw": null, "total": 20}, {"d": 5, "block": 1, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "Yoga for Upper Body Strength", "ch": "Yoga With Adriene", "mins": 13, "url": "https://www.youtube.com/watch?v=7agiIk9KgyI"}, "bw": null, "total": 13}, {"d": 6, "block": 1, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "20 Min Morning Yin Yoga \u2014 Hips & Hamstrings", "ch": "Yoga With Kassandra", "mins": 20, "url": "https://www.youtube.com/watch?v=KyHnpaQkFCI"}, "bw": null, "total": 20}, {"d": 7, "block": 1, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "20 Min Yoga for Core Strength (Strength Series Day 3)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=DLnLdwsh_no"}, "bw": null, "total": 20}, {"d": 8, "block": 1, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "Yoga for Upper Body Strength", "ch": "Yoga With Adriene", "mins": 13, "url": "https://www.youtube.com/watch?v=7agiIk9KgyI"}, "bw": null, "total": 13}, {"d": 9, "block": 1, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "Healthy Body Yoga", "ch": "Yoga With Adriene", "mins": 20, "url": "https://www.youtube.com/watch?v=ZiQh8jA5tVM"}, "bw": "B", "total": 30}, {"d": 10, "block": 1, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Hips & Lower Back Release", "ch": "Yoga With Adriene", "mins": 23, "url": "https://www.youtube.com/watch?v=Ho9em79_0qg"}, "bw": null, "total": 23}, {"d": 11, "block": 1, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Minute Morning Flow Vinyasa", "ch": "Yoga With Tim", "mins": 20, "url": "https://www.youtube.com/watch?v=dekO6TGG-Oc"}, "bw": null, "total": 20}, {"d": 12, "block": 1, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "Yoga for Upper Body Strength", "ch": "Yoga With Adriene", "mins": 13, "url": "https://www.youtube.com/watch?v=7agiIk9KgyI"}, "bw": null, "total": 13}, {"d": 13, "block": 1, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga for Back Flexibility", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=RQbMvc5BKlE"}, "bw": null, "total": 30}, {"d": 14, "block": 1, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "Core Strength Ritual", "ch": "Yoga With Adriene", "mins": 22, "url": "https://www.youtube.com/watch?v=CRKmB-78elI"}, "bw": null, "total": 22}, {"d": 15, "block": 1, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "Yoga for Upper Body Strength", "ch": "Yoga With Adriene", "mins": 13, "url": "https://www.youtube.com/watch?v=7agiIk9KgyI"}, "bw": null, "total": 13}, {"d": 16, "block": 1, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "20 Min Morning Yoga Routine to Wake Up", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=g-iuyuf1mXg"}, "bw": "A", "total": 30}, {"d": 17, "block": 1, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Low Back & Hamstrings", "ch": "Yoga With Adriene", "mins": 30, "url": "https://www.youtube.com/watch?v=2xF_teT2_V0"}, "bw": null, "total": 30}, {"d": 18, "block": 1, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Min Daily Yoga Flow \u2014 Strength & Flexibility", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=sOjXETbN32g"}, "bw": null, "total": 20}, {"d": 19, "block": 1, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "Yoga for Upper Body Strength", "ch": "Yoga With Adriene", "mins": 13, "url": "https://www.youtube.com/watch?v=7agiIk9KgyI"}, "bw": null, "total": 13}, {"d": 20, "block": 1, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga \u2014 Hips & Hamstrings Deep Stretch", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=8icnUDhlWw0"}, "bw": null, "total": 30}, {"d": 21, "block": 1, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "20 Min Total Core Workout", "ch": "Yoga With Tim", "mins": 20, "url": "https://www.youtube.com/watch?v=hCuamjQ12-M"}, "bw": null, "total": 20}, {"d": 22, "block": 1, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "Yoga for Upper Body Strength", "ch": "Yoga With Adriene", "mins": 13, "url": "https://www.youtube.com/watch?v=7agiIk9KgyI"}, "bw": null, "total": 13}, {"d": 23, "block": 1, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "Yoga to Feel Your Best", "ch": "Yoga With Adriene", "mins": 22, "url": "https://www.youtube.com/watch?v=BPK9WNtpBgk"}, "bw": "B", "total": 32}, {"d": 24, "block": 1, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Lower Back Love", "ch": "Yoga With Adriene", "mins": 27, "url": "https://www.youtube.com/watch?v=J-05m7bboK0"}, "bw": null, "total": 27}, {"d": 25, "block": 1, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Min Strength Building for Swimmers", "ch": "Five Parks Yoga", "mins": 20, "url": "https://www.youtube.com/watch?v=VowHgX20p_k"}, "bw": null, "total": 20}, {"d": 26, "block": 2, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga Routine for Upper Body Strength", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ONd4r8KvFE8"}, "bw": null, "total": 20}, {"d": 27, "block": 2, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "15 Min Yoga for Lower Back Pain Relief", "ch": "Charlie Follows", "mins": 15, "url": "https://www.youtube.com/watch?v=ZH8ELzvNeNo"}, "bw": "A", "total": 25}, {"d": 28, "block": 2, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "20 Min Yoga Flow for Lower Body Flexibility (hips & hamstrings)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=8GUjeygyBr0"}, "bw": null, "total": 20}, {"d": 29, "block": 2, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "25-Minute Upper Body Yoga \u2014 Feel Good Flow", "ch": "Yoga With Adriene", "mins": 25, "url": "https://www.youtube.com/watch?v=62rrpPfiAoI"}, "bw": null, "total": 25}, {"d": 30, "block": 2, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga Routine for Upper Body Strength", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ONd4r8KvFE8"}, "bw": null, "total": 20}, {"d": 31, "block": 2, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "20 Min Morning Yin Yoga \u2014 Hips & Hamstrings", "ch": "Yoga With Kassandra", "mins": 20, "url": "https://www.youtube.com/watch?v=KyHnpaQkFCI"}, "bw": null, "total": 20}, {"d": 32, "block": 2, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "20 Min Power Yoga \u2014 Abs & Upper Body", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=VqKDIadV3kM"}, "bw": null, "total": 20}, {"d": 33, "block": 2, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga Routine for Upper Body Strength", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ONd4r8KvFE8"}, "bw": null, "total": 20}, {"d": 34, "block": 2, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "15 Min Daily Yoga Flow", "ch": "Charlie Follows", "mins": 15, "url": "https://www.youtube.com/watch?v=YAOTrvu5Lq8"}, "bw": "B", "total": 25}, {"d": 35, "block": 2, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Hips & Lower Back Release", "ch": "Yoga With Adriene", "mins": 23, "url": "https://www.youtube.com/watch?v=Ho9em79_0qg"}, "bw": null, "total": 23}, {"d": 36, "block": 2, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "30 Min Full Body Flow \u2014 Vinyasa Workout", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=vscQLIzlLTo"}, "bw": null, "total": 30}, {"d": 37, "block": 2, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga Routine for Upper Body Strength", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ONd4r8KvFE8"}, "bw": null, "total": 20}, {"d": 38, "block": 2, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga for Back Flexibility", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=RQbMvc5BKlE"}, "bw": null, "total": 30}, {"d": 39, "block": 2, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "20-Minute Yoga for Abs \u2014 Feel Good Flow", "ch": "Yoga With Adriene", "mins": 20, "url": "https://www.youtube.com/watch?v=6uVSkvWO7As"}, "bw": null, "total": 20}, {"d": 40, "block": 2, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga Routine for Upper Body Strength", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ONd4r8KvFE8"}, "bw": null, "total": 20}, {"d": 41, "block": 2, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "Healthy Body Yoga", "ch": "Yoga With Adriene", "mins": 20, "url": "https://www.youtube.com/watch?v=ZiQh8jA5tVM"}, "bw": "A", "total": 30}, {"d": 42, "block": 2, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Low Back & Hamstrings", "ch": "Yoga With Adriene", "mins": 30, "url": "https://www.youtube.com/watch?v=2xF_teT2_V0"}, "bw": null, "total": 30}, {"d": 43, "block": 2, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Min Yoga for Full Body Strength (Strength Series Day 7)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=6WShykCRt_Q"}, "bw": null, "total": 20}, {"d": 44, "block": 2, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga Routine for Upper Body Strength", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ONd4r8KvFE8"}, "bw": null, "total": 20}, {"d": 45, "block": 2, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga \u2014 Hips & Hamstrings Deep Stretch", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=8icnUDhlWw0"}, "bw": null, "total": 30}, {"d": 46, "block": 2, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "20 Min Yoga for Side Body Strength (Strength Series Day 4)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=XBykqbUvRT4"}, "bw": null, "total": 20}, {"d": 47, "block": 2, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga Routine for Upper Body Strength", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ONd4r8KvFE8"}, "bw": null, "total": 20}, {"d": 48, "block": 2, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "20 Min Morning Yoga Routine to Wake Up", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=g-iuyuf1mXg"}, "bw": "B", "total": 30}, {"d": 49, "block": 2, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Lower Back Love", "ch": "Yoga With Adriene", "mins": 27, "url": "https://www.youtube.com/watch?v=J-05m7bboK0"}, "bw": null, "total": 27}, {"d": 50, "block": 2, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Minute Morning Yoga Flow Workout", "ch": "Yoga With Tim", "mins": 20, "url": "https://www.youtube.com/watch?v=zJj_Y8ojkpk"}, "bw": null, "total": 20}, {"d": 51, "block": 3, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga for Upper Body Strength (Strength Series Day 6)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=NFIs_wegc20"}, "bw": null, "total": 20}, {"d": 52, "block": 3, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "Yoga to Feel Your Best", "ch": "Yoga With Adriene", "mins": 22, "url": "https://www.youtube.com/watch?v=BPK9WNtpBgk"}, "bw": "A", "total": 32}, {"d": 53, "block": 3, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "20 Min Yoga Flow for Lower Body Flexibility (hips & hamstrings)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=8GUjeygyBr0"}, "bw": null, "total": 20}, {"d": 54, "block": 3, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "30 Min Playful & Creative Yoga Flow", "ch": "Charlie Follows", "mins": 30, "url": "https://www.youtube.com/watch?v=vksipU0NQUQ"}, "bw": null, "total": 30}, {"d": 55, "block": 3, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga for Upper Body Strength (Strength Series Day 6)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=NFIs_wegc20"}, "bw": null, "total": 20}, {"d": 56, "block": 3, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "20 Min Morning Yin Yoga \u2014 Hips & Hamstrings", "ch": "Yoga With Kassandra", "mins": 20, "url": "https://www.youtube.com/watch?v=KyHnpaQkFCI"}, "bw": null, "total": 20}, {"d": 57, "block": 3, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "Abs & Arms \u2014 Yoga for Weight Loss", "ch": "Yoga With Adriene", "mins": 27, "url": "https://www.youtube.com/watch?v=HEHdQxdQT5c"}, "bw": null, "total": 27}, {"d": 58, "block": 3, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga for Upper Body Strength (Strength Series Day 6)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=NFIs_wegc20"}, "bw": null, "total": 20}, {"d": 59, "block": 3, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "15 Min Yoga for Lower Back Pain Relief", "ch": "Charlie Follows", "mins": 15, "url": "https://www.youtube.com/watch?v=ZH8ELzvNeNo"}, "bw": "B", "total": 25}, {"d": 60, "block": 3, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Hips & Lower Back Release", "ch": "Yoga With Adriene", "mins": 23, "url": "https://www.youtube.com/watch?v=Ho9em79_0qg"}, "bw": null, "total": 23}, {"d": 61, "block": 3, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "30 Min Power Yoga for Strength & Flexibility", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=tihEg4gLrDE"}, "bw": null, "total": 30}, {"d": 62, "block": 3, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga for Upper Body Strength (Strength Series Day 6)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=NFIs_wegc20"}, "bw": null, "total": 20}, {"d": 63, "block": 3, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga for Back Flexibility", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=RQbMvc5BKlE"}, "bw": null, "total": 30}, {"d": 64, "block": 3, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "20 Minute Total Body Yoga Workout Flow", "ch": "Yoga With Tim", "mins": 20, "url": "https://www.youtube.com/watch?v=E3LGQ_mlTzU"}, "bw": null, "total": 20}, {"d": 65, "block": 3, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga for Upper Body Strength (Strength Series Day 6)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=NFIs_wegc20"}, "bw": null, "total": 20}, {"d": 66, "block": 3, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "15 Min Daily Yoga Flow", "ch": "Charlie Follows", "mins": 15, "url": "https://www.youtube.com/watch?v=YAOTrvu5Lq8"}, "bw": "A", "total": 25}, {"d": 67, "block": 3, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Low Back & Hamstrings", "ch": "Yoga With Adriene", "mins": 30, "url": "https://www.youtube.com/watch?v=2xF_teT2_V0"}, "bw": null, "total": 30}, {"d": 68, "block": 3, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Minute Everyday Yoga Flow", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=xE_pGjpycac"}, "bw": null, "total": 20}, {"d": 69, "block": 3, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga for Upper Body Strength (Strength Series Day 6)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=NFIs_wegc20"}, "bw": null, "total": 20}, {"d": 70, "block": 3, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga \u2014 Hips & Hamstrings Deep Stretch", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=8icnUDhlWw0"}, "bw": null, "total": 30}, {"d": 71, "block": 3, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "20 Minute Core Workout Yoga Class", "ch": "Five Parks Yoga", "mins": 20, "url": "https://www.youtube.com/watch?v=p0FUgEvgQNM"}, "bw": null, "total": 20}, {"d": 72, "block": 3, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "20 Min Yoga for Upper Body Strength (Strength Series Day 6)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=NFIs_wegc20"}, "bw": null, "total": 20}, {"d": 73, "block": 3, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "Healthy Body Yoga", "ch": "Yoga With Adriene", "mins": 20, "url": "https://www.youtube.com/watch?v=ZiQh8jA5tVM"}, "bw": "B", "total": 30}, {"d": 74, "block": 3, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Lower Back Love", "ch": "Yoga With Adriene", "mins": 27, "url": "https://www.youtube.com/watch?v=J-05m7bboK0"}, "bw": null, "total": 27}, {"d": 75, "block": 3, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "30 Minute Power Yoga Class", "ch": "Five Parks Yoga", "mins": 30, "url": "https://www.youtube.com/watch?v=ZfPmsiGee5E"}, "bw": null, "total": 30}, {"d": 76, "block": 4, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "30 Min Power Vinyasa Flow \u2014 Strong & Sweaty", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=TNlv8BkaSow"}, "bw": null, "total": 30}, {"d": 77, "block": 4, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "20 Min Morning Yoga Routine to Wake Up", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=g-iuyuf1mXg"}, "bw": "A", "total": 30}, {"d": 78, "block": 4, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "20 Min Yoga Flow for Lower Body Flexibility (hips & hamstrings)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=8GUjeygyBr0"}, "bw": null, "total": 20}, {"d": 79, "block": 4, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Min Yoga for Full Body Strength (Strength Series Day 1)", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=ZrZPU00iAJ0"}, "bw": null, "total": 20}, {"d": 80, "block": 4, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "30 Min Power Vinyasa Flow \u2014 Strong & Sweaty", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=TNlv8BkaSow"}, "bw": null, "total": 30}, {"d": 81, "block": 4, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "20 Min Morning Yin Yoga \u2014 Hips & Hamstrings", "ch": "Yoga With Kassandra", "mins": 20, "url": "https://www.youtube.com/watch?v=KyHnpaQkFCI"}, "bw": null, "total": 20}, {"d": 82, "block": 4, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "Abs, Arms & Attitude", "ch": "Yoga With Adriene", "mins": 31, "url": "https://www.youtube.com/watch?v=KyBmGfI5OWU"}, "bw": null, "total": 31}, {"d": 83, "block": 4, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "30 Min Power Vinyasa Flow \u2014 Strong & Sweaty", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=TNlv8BkaSow"}, "bw": null, "total": 30}, {"d": 84, "block": 4, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "Yoga to Feel Your Best", "ch": "Yoga With Adriene", "mins": 22, "url": "https://www.youtube.com/watch?v=BPK9WNtpBgk"}, "bw": "B", "total": 32}, {"d": 85, "block": 4, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Hips & Lower Back Release", "ch": "Yoga With Adriene", "mins": 23, "url": "https://www.youtube.com/watch?v=Ho9em79_0qg"}, "bw": null, "total": 23}, {"d": 86, "block": 4, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Minute Morning Flow Vinyasa", "ch": "Yoga With Tim", "mins": 20, "url": "https://www.youtube.com/watch?v=dekO6TGG-Oc"}, "bw": null, "total": 20}, {"d": 87, "block": 4, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "30 Min Power Vinyasa Flow \u2014 Strong & Sweaty", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=TNlv8BkaSow"}, "bw": null, "total": 30}, {"d": 88, "block": 4, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga for Back Flexibility", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=RQbMvc5BKlE"}, "bw": null, "total": 30}, {"d": 89, "block": 4, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "Complete Core Workout in 25 Min", "ch": "Five Parks Yoga", "mins": 25, "url": "https://www.youtube.com/watch?v=rjH-GDFdQWw"}, "bw": null, "total": 25}, {"d": 90, "block": 4, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "30 Min Power Vinyasa Flow \u2014 Strong & Sweaty", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=TNlv8BkaSow"}, "bw": null, "total": 30}, {"d": 91, "block": 4, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "15 Min Yoga for Lower Back Pain Relief", "ch": "Charlie Follows", "mins": 15, "url": "https://www.youtube.com/watch?v=ZH8ELzvNeNo"}, "bw": "A", "total": 25}, {"d": 92, "block": 4, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Yoga for Low Back & Hamstrings", "ch": "Yoga With Adriene", "mins": 30, "url": "https://www.youtube.com/watch?v=2xF_teT2_V0"}, "bw": null, "total": 30}, {"d": 93, "block": 4, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Min Daily Yoga Flow \u2014 Strength & Flexibility", "ch": "Charlie Follows", "mins": 20, "url": "https://www.youtube.com/watch?v=sOjXETbN32g"}, "bw": null, "total": 20}, {"d": 94, "block": 4, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "30 Min Power Vinyasa Flow \u2014 Strong & Sweaty", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=TNlv8BkaSow"}, "bw": null, "total": 30}, {"d": 95, "block": 4, "slot": "yin", "label": "Yin deep stretch", "cls": "yin", "video": {"title": "30 Min Yin Yoga \u2014 Hips & Hamstrings Deep Stretch", "ch": "Yoga With Kassandra", "mins": 30, "url": "https://www.youtube.com/watch?v=8icnUDhlWw0"}, "bw": null, "total": 30}, {"d": 96, "block": 4, "slot": "core", "label": "Core & arms", "cls": "core", "video": {"title": "Yoga for Core (and Booty!)", "ch": "Yoga With Adriene", "mins": 30, "url": "https://www.youtube.com/watch?v=oMOgnSMcfM0"}, "bw": null, "total": 30}, {"d": 97, "block": 4, "slot": "feat", "label": "Strength (repeat)", "cls": "str", "video": {"title": "30 Min Power Vinyasa Flow \u2014 Strong & Sweaty", "ch": "Yoga With Tim", "mins": 30, "url": "https://www.youtube.com/watch?v=TNlv8BkaSow"}, "bw": null, "total": 30}, {"d": 98, "block": 4, "slot": "bw", "label": "Light yoga + bodyweight", "cls": "bw", "video": {"title": "15 Min Daily Yoga Flow", "ch": "Charlie Follows", "mins": 15, "url": "https://www.youtube.com/watch?v=YAOTrvu5Lq8"}, "bw": "B", "total": 25}, {"d": 99, "block": 4, "slot": "flex", "label": "Hamstrings & lower back", "cls": "flex", "video": {"title": "Lower Back Love", "ch": "Yoga With Adriene", "mins": 27, "url": "https://www.youtube.com/watch?v=J-05m7bboK0"}, "bw": null, "total": 27}, {"d": 100, "block": 4, "slot": "flow", "label": "Full body flow", "cls": "flow", "video": {"title": "20 Min Strength Building for Swimmers", "ch": "Five Parks Yoga", "mins": 20, "url": "https://www.youtube.com/watch?v=VowHgX20p_k"}, "bw": null, "total": 20}], "bonus": [{"title": "60 Min Yoga Flow \u2014 Full Body Vinyasa", "ch": "Charlie Follows", "mins": 60, "url": "https://www.youtube.com/watch?v=LHV9ocLXthE"}, {"title": "60 Min Yoga Flow \u2014 Full Body for Mixed Levels", "ch": "Charlie Follows", "mins": 60, "url": "https://www.youtube.com/watch?v=L-z1HLkS_-Y"}, {"title": "60 Min Yoga Routine \u2014 Full Body with Breathwork", "ch": "Charlie Follows", "mins": 60, "url": "https://www.youtube.com/watch?v=1-lO2U7mxIY"}, {"title": "45 Min Power Yoga for Strength & Flexibility", "ch": "Yoga With Tim", "mins": 45, "url": "https://www.youtube.com/watch?v=H-wGRyAysY4"}, {"title": "45 Min Full Body Power Flow \u2014 Upper Body Strength for Chaturanga", "ch": "Yoga With Tim", "mins": 45, "url": "https://www.youtube.com/watch?v=cvDYRxy7ZTY"}, {"title": "Strong 40 Minute Full Body Yoga Strength Workout", "ch": "Yoga With Tim", "mins": 40, "url": "https://www.youtube.com/watch?v=y3DB_vGWRt8"}, {"title": "Strong 40 Minute Power Flow \u2014 Slow, Strong & Deep", "ch": "Yoga With Tim", "mins": 40, "url": "https://www.youtube.com/watch?v=ie4jtgkJ09g"}, {"title": "40 Min Full Body Vinyasa \u2014 Core, Balance & Upper Body", "ch": "Yoga With Tim", "mins": 40, "url": "https://www.youtube.com/watch?v=s4wbXzB7aUk"}, {"title": "1 Hour Yin Yoga \u2014 Hips & Hamstrings Deep Stretch", "ch": "Yoga With Kassandra", "mins": 60, "url": "https://www.youtube.com/watch?v=zVbkDjkevZ4"}, {"title": "1 Hour Flexibility Yoga \u2014 Hips & Hamstrings (flow)", "ch": "Yoga With Kassandra", "mins": 60, "url": "https://www.youtube.com/watch?v=i-dW0RL6bJA"}, {"title": "1 Hour Yin Yoga Melt & Stretch \u2014 Hips, Thighs, Hamstrings", "ch": "Yoga With Kassandra", "mins": 60, "url": "https://www.youtube.com/watch?v=VmMnYuiP1FE"}, {"title": "45 Min Yin Yoga for Back Pain & Stiffness", "ch": "Yoga With Kassandra", "mins": 45, "url": "https://www.youtube.com/watch?v=VXQZhZfjiDU"}, {"title": "45 Minute Power Vinyasa Flow", "ch": "Five Parks Yoga", "mins": 45, "url": "https://www.youtube.com/watch?v=YtuzNaaWZRQ"}, {"title": "Active Flow & Core Strength (45 min)", "ch": "Five Parks Yoga", "mins": 45, "url": "https://www.youtube.com/watch?v=mQicwiaJWmY"}]};
+var DAYS=DATA.days, BONUS=DATA.bonus;
+var COLORS={str:'#4a90d9',bw:'#d45f5f',flex:'#9b7fd4',flow:'#4ab87a',yin:'#d47fa0',core:'#d9964a'};
+var SHORT={str:'Str',bw:'BW',flex:'Flex',flow:'Flow',yin:'Yin',core:'Core'};
+var BLOCK_NOTE=[
+ 'Block 1 · repeat video: Adriene\'s 13-min Upper Body Strength',
+ 'Block 2 · repeat video: Charlie\'s 20-min Upper Body Strength Routine',
+ 'Block 3 · repeat video: Charlie\'s Strength Series Day 6 (upper body)',
+ 'Block 4 · repeat video: Tim\'s 30-min Strong & Sweaty Power Flow'];
+var BW={
+ A:{label:'Bodyweight A — 10 min, straight after yoga',exs:[
+   {n:'Push-ups',s:'3 × max',h:'Chest to floor, elbows 45°. Knees down if needed. Note your max each time.'},
+   {n:'Pike push-ups',s:'3 × 8–10',h:'Hips high (down-dog shape), lower crown of head toward floor. Shoulders.'},
+   {n:'Hollow body hold',s:'3 × 25 sec',h:'Lower back pressed flat, arms overhead, legs at 45°.'},
+   {n:'Side plank + hip dip',s:'3 × 10 each',h:'Forearm down, dip hip to floor and lift. Obliques.'}]},
+ B:{label:'Bodyweight B — 10 min, straight after yoga',exs:[
+   {n:'Tricep dips',s:'3 × 12',h:'Hands on chair edge, lower slowly, elbows track back.'},
+   {n:'Push-ups',s:'3 × max',h:'Same form as session A. Try to beat last time by one rep.'},
+   {n:'Bicycle crunches',s:'3 × 20 slow',h:'2 seconds each side. Hands light behind head.'},
+   {n:'Romanian deadlift',s:'3 × 12',h:'Backpack with 5–8 kg of books. Hinge at hips, flat back, feel the hamstring stretch, drive hips forward.'}]}
+};
+var TIPS={
+ str:'This is the block\'s repeat video — same session roughly twice a week so you can feel it getting easier. Slow, controlled chaturangas; quality over reps.',
+ bw:'A deliberately lighter yoga session so you have something left for the bodyweight work. Rest 30–45 sec between sets.',
+ flex:'Hold every pose the full length and breathe into it. Flexibility comes from patience, not pushing.',
+ flow:'A well-rounded flow — enjoy it. If it feels strong, that\'s the point; there\'s no bodyweight work today.',
+ yin:'Yin is slow and restorative. Hold poses 2–3 minutes. You\'ll feel the difference in your hamstrings and back tomorrow.',
+ core:'Core and arm focus. Keep the belly drawn in through every plank variation.'};
+
+var curDay=+(localStorage.getItem('y100r2_day')||1);
+var done=JSON.parse(localStorage.getItem('y100r2_done')||'[]');
+var bonusDone=JSON.parse(localStorage.getItem('y100r2_bonus')||'[]');
+function save(){localStorage.setItem('y100r2_day',curDay);localStorage.setItem('y100r2_done',JSON.stringify(done));localStorage.setItem('y100r2_bonus',JSON.stringify(bonusDone));}
+
+function toggleLegend(){var b=document.getElementById('legendBody'),a=document.getElementById('legendArrow');b.classList.toggle('open');a.textContent=b.classList.contains('open')?'▴':'▾';}
+function showView(v){
+  document.getElementById('viewProg').style.display=v==='prog'?'block':'none';
+  document.getElementById('viewBonus').classList.toggle('active',v==='bonus');
+  document.getElementById('tabProg').classList.toggle('active',v==='prog');
+  document.getElementById('tabBonus').classList.toggle('active',v==='bonus');
+}
+function jump(){var v=+document.getElementById('jumpIn').value;if(v>=1&&v<=100){curDay=v;save();renderAll();}}
+
+function videoCard(v){
+  return '<a href="'+v.url+'" target="_blank" class="video-card"><div class="v-info"><div class="v-title">'+v.title+'</div><div class="v-meta"><span class="v-channel">'+v.ch+'</span><span class="v-dur">'+v.mins+' min</span></div></div><span class="v-arrow">▶</span></a>';
+}
+function renderStrip(){
+  var strip=document.getElementById('dayStrip');strip.innerHTML='';
+  DAYS.forEach(function(x){
+    var isDone=done.indexOf(x.d)>=0;
+    var chip=document.createElement('div');
+    chip.className='day-chip'+(x.d===curDay?' active':'')+(isDone?' isdone':'');
+    chip.onclick=function(){curDay=x.d;save();renderAll();};
+    chip.innerHTML='<div class="chip-num">'+(isDone?'✓':x.d)+'</div><div class="chip-dot" style="background:'+COLORS[x.cls]+'"></div><div class="chip-lbl">'+SHORT[x.cls]+'</div>';
+    strip.appendChild(chip);
+  });
+  var ac=strip.querySelector('.active');if(ac)ac.scrollIntoView({inline:'center',block:'nearest'});
+}
+function renderSidebar(){
+  var el=document.getElementById('desktopSidebar');el.innerHTML='';
+  DAYS.forEach(function(x){
+    var isDone=done.indexOf(x.d)>=0;
+    var div=document.createElement('div');
+    div.className='day-item'+(x.d===curDay?' active':'')+(isDone?' isdone':'');
+    div.onclick=function(){curDay=x.d;save();renderAll();};
+    div.innerHTML='<div class="d-num">'+x.d+'</div><div class="d-meta"><div class="d-type" style="color:'+COLORS[x.cls]+'">'+x.label+'</div><div class="d-sub">'+x.video.ch+' · '+x.total+' min</div></div>'+(isDone?'<span class="chk">✓</span>':'<div class="d-dot" style="background:'+COLORS[x.cls]+'"></div>');
+    el.appendChild(div);
+  });
+  var a=el.querySelector('.active');if(a)a.scrollIntoView({block:'nearest'});
+}
+function renderDetail(){
+  var x=DAYS[curDay-1], isDone=done.indexOf(x.d)>=0;
+  var html='<div class="phase-lbl">'+BLOCK_NOTE[x.block-1]+'</div>'+
+    '<div class="day-title">Day '+x.d+' <span style="font-size:16px;color:var(--muted);font-family:DM Sans">of 100</span></div>'+
+    '<div class="day-sub" style="color:'+COLORS[x.cls]+'">'+x.label+'</div>'+
+    '<div class="time-pill">⏱ '+(x.bw?(x.video.mins+' min yoga + 10 min bodyweight = '+x.total+' min'):(x.total+' min'))+'</div>'+
+    '<div class="sec-lbl">Today\'s yoga</div>'+videoCard(x.video);
+  if(x.bw){
+    var b=BW[x.bw];
+    html+='<div class="sec-lbl">Bodyweight session</div><div class="bw-card"><div class="bw-title">'+b.label+'</div>';
+    b.exs.forEach(function(e){html+='<div class="ex"><div class="ex-row"><span class="ex-n">'+e.n+'</span><span class="ex-s">'+e.s+'</span></div><div class="ex-h">'+e.h+'</div></div>';});
+    html+='</div>';
+  }
+  html+='<div class="tip">'+TIPS[x.cls]+'</div>';
+  html+='<div class="nav-btns"><button class="nbtn'+(x.d>1?'':' ghost')+'" onclick="go('+(x.d-1)+')">← '+(x.d-1)+'</button>'+
+    '<button class="nbtn '+(isDone?'done-btn':'primary')+'" onclick="toggleDone('+x.d+')">'+(isDone?'✓ Done':'Mark Done')+'</button>'+
+    (x.d<100?'<button class="nbtn" onclick="go('+(x.d+1)+')">'+(x.d+1)+' →</button>':'<div style="display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:600;">🎉 100 Days!</div>')+'</div>';
+  document.getElementById('dayDetail').innerHTML=html;
+}
+function renderBonus(){
+  var el=document.getElementById('viewBonus');
+  var html='<h2>Longer sessions</h2><p>Not part of the 100-day sequence — pick one whenever you have a spare 40–60 minutes. Tick them off if you like; they don\'t affect the program count.</p>';
+  BONUS.forEach(function(v,i){
+    var on=bonusDone.indexOf(i)>=0;
+    html+='<div class="b-row"><button class="b-tick'+(on?' on':'')+'" onclick="toggleBonus('+i+')">'+(on?'✓':'')+'</button>'+videoCard(v)+'</div>';
+  });
+  el.innerHTML=html;
+}
+function renderHeader(){
+  document.getElementById('curDay').textContent=curDay;
+  document.getElementById('pFill').style.width=Math.max(1,done.length)+'%';
+  document.getElementById('pInfo').textContent=done.length+' of 100 done';
+}
+function go(d){curDay=d;save();renderAll();}
+function toggleDone(d){var i=done.indexOf(d);if(i>=0)done.splice(i,1);else{done.push(d);if(d<100)curDay=d+1;}save();renderAll();}
+function toggleBonus(i){var k=bonusDone.indexOf(i);if(k>=0)bonusDone.splice(k,1);else bonusDone.push(i);save();renderBonus();}
+function renderAll(){renderHeader();renderStrip();renderSidebar();renderDetail();renderBonus();}
+renderAll();
+</script>
+</body>
+</html>
